@@ -7,43 +7,37 @@ import { useConsent } from '@/hooks/use-consent'
 
 const COPY = {
   es: {
-    title: 'Privacidad y contenido externo',
-    body: 'Usamos almacenamiento necesario para recordar tus preferencias. La analítica y el contenido externo solo se cargan si los aceptas.',
+    short: 'Usamos cookies esenciales y opcionales (analítica y contenido externo).',
+    configure: 'Configurar',
+    hide: 'Ocultar',
     necessary: 'Necesarias',
-    necessaryHelp: 'Preferencias básicas del sitio.',
-    analytics: 'Analítica',
-    analyticsHelp: 'Google Analytics 4, sin datos del formulario.',
+    analytics: 'Analítica (GA4)',
     external: 'Contenido externo',
-    externalHelp: 'Feed social externo mediante Elfsight.',
-    reject: 'Rechazar opcionales',
-    save: 'Guardar preferencias',
-    accept: 'Aceptar todo',
+    reject: 'Solo esenciales',
+    save: 'Guardar',
+    accept: 'Aceptar',
   },
   en: {
-    title: 'Privacy and external content',
-    body: 'Necessary storage remembers your preferences. Analytics and external content load only if you accept them.',
+    short: 'We use essential cookies and optional analytics / external content.',
+    configure: 'Settings',
+    hide: 'Hide',
     necessary: 'Necessary',
-    necessaryHelp: 'Basic site preferences.',
-    analytics: 'Analytics',
-    analyticsHelp: 'Google Analytics 4, without form data.',
+    analytics: 'Analytics (GA4)',
     external: 'External content',
-    externalHelp: 'External social feed through Elfsight.',
-    reject: 'Reject optional',
-    save: 'Save preferences',
-    accept: 'Accept all',
+    reject: 'Essential only',
+    save: 'Save',
+    accept: 'Accept',
   },
   ca: {
-    title: 'Privacitat i contingut extern',
-    body: 'Fem servir emmagatzematge necessari per recordar les preferències. L’analítica i el contingut extern només es carreguen si els acceptes.',
+    short: 'Fem servir cookies essencials i opcionals (analítica i contingut extern).',
+    configure: 'Configurar',
+    hide: 'Amagar',
     necessary: 'Necessàries',
-    necessaryHelp: 'Preferències bàsiques del lloc.',
-    analytics: 'Analítica',
-    analyticsHelp: 'Google Analytics 4, sense dades del formulari.',
+    analytics: 'Analítica (GA4)',
     external: 'Contingut extern',
-    externalHelp: 'Feed social extern mitjançant Elfsight.',
-    reject: 'Rebutjar opcionals',
-    save: 'Desar preferències',
-    accept: 'Acceptar-ho tot',
+    reject: 'Només essencials',
+    save: 'Desar',
+    accept: 'Acceptar',
   },
 }
 
@@ -70,6 +64,7 @@ export default function ConsentManager() {
   const { consent, ready, save } = useConsent()
   const [locale, setLocale] = useState('es')
   const [open, setOpen] = useState(false)
+  const [expanded, setExpanded] = useState(false)
   const [draft, setDraft] = useState({ analytics: false, external: false })
 
   useEffect(() => {
@@ -91,6 +86,7 @@ export default function ConsentManager() {
   useEffect(() => {
     const showPreferences = () => {
       setDraft({ analytics: consent?.analytics === true, external: consent?.external === true })
+      setExpanded(true)
       setOpen(true)
     }
     window.addEventListener(CONSENT_OPEN_EVENT, showPreferences)
@@ -100,6 +96,7 @@ export default function ConsentManager() {
   const choose = (value) => {
     save({ necessary: true, ...value })
     setOpen(false)
+    setExpanded(false)
   }
 
   const copy = COPY[locale]
@@ -110,32 +107,73 @@ export default function ConsentManager() {
         <div
           role="dialog"
           aria-modal="false"
-          aria-labelledby="privacy-consent-title"
-          className="fixed inset-x-4 bottom-4 z-[120] mx-auto max-w-3xl rounded-2xl border border-[#F5C518]/35 bg-[#071126]/98 p-5 text-white shadow-[0_24px_80px_rgba(0,0,0,0.65)] backdrop-blur-xl md:p-6"
+          aria-label="Privacy preferences"
+          className="fixed bottom-3 left-1/2 z-[110] w-[calc(100%-24px)] max-w-2xl -translate-x-1/2 border border-[#314595]/60 bg-[#0A1026]/95 px-4 py-2.5 text-white shadow-[0_18px_50px_rgba(0,0,0,0.75)] backdrop-blur-xl"
         >
-          <div id="privacy-consent-title" className="text-lg font-semibold">{copy.title}</div>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/68">{copy.body}</p>
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-[11px] font-light leading-snug text-white/75">{copy.short}</p>
 
-          <div className="mt-5 grid gap-3 sm:grid-cols-3">
-            <label className="flex min-h-20 items-start gap-3 rounded-xl border border-white/10 bg-white/[0.035] p-3 text-sm">
-              <input type="checkbox" checked disabled className="mt-1 accent-[#F5C518]" />
-              <span><span className="block font-medium">{copy.necessary}</span><span className="mt-1 block text-xs leading-relaxed text-white/50">{copy.necessaryHelp}</span></span>
-            </label>
-            <label className="flex min-h-20 cursor-pointer items-start gap-3 rounded-xl border border-white/10 bg-white/[0.035] p-3 text-sm hover:border-[#F5C518]/45">
-              <input type="checkbox" checked={draft.analytics} onChange={(event) => setDraft({ ...draft, analytics: event.target.checked })} className="mt-1 accent-[#F5C518]" />
-              <span><span className="block font-medium">{copy.analytics}</span><span className="mt-1 block text-xs leading-relaxed text-white/50">{copy.analyticsHelp}</span></span>
-            </label>
-            <label className="flex min-h-20 cursor-pointer items-start gap-3 rounded-xl border border-white/10 bg-white/[0.035] p-3 text-sm hover:border-[#F5C518]/45">
-              <input type="checkbox" checked={draft.external} onChange={(event) => setDraft({ ...draft, external: event.target.checked })} className="mt-1 accent-[#F5C518]" />
-              <span><span className="block font-medium">{copy.external}</span><span className="mt-1 block text-xs leading-relaxed text-white/50">{copy.externalHelp}</span></span>
-            </label>
+            <div className="flex shrink-0 flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em]">
+              <button
+                type="button"
+                onClick={() => setExpanded((prev) => !prev)}
+                className="px-1 text-white/55 underline-offset-4 hover:text-white hover:underline"
+              >
+                {expanded ? copy.hide : copy.configure}
+              </button>
+              <button
+                type="button"
+                onClick={() => choose({ analytics: false, external: false })}
+                className="border border-[#314595]/70 px-2.5 py-1.5 text-white/80 hover:border-white hover:text-white"
+              >
+                {copy.reject}
+              </button>
+              {expanded ? (
+                <button
+                  type="button"
+                  onClick={() => choose(draft)}
+                  className="bg-[#EC9731] px-3 py-1.5 font-bold text-[#090E21] hover:bg-[#f6ab4f]"
+                >
+                  {copy.save}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => choose({ analytics: true, external: true })}
+                  className="bg-[#EC9731] px-3 py-1.5 font-bold text-[#090E21] hover:bg-[#f6ab4f]"
+                >
+                  {copy.accept}
+                </button>
+              )}
+            </div>
           </div>
 
-          <div className="mt-5 flex flex-wrap justify-end gap-2 text-xs font-medium uppercase tracking-[0.12em]">
-            <button type="button" onClick={() => choose({ analytics: false, external: false })} className="min-h-11 rounded-full border border-white/20 px-4 py-2 text-white/70 hover:border-white/55 hover:text-white">{copy.reject}</button>
-            <button type="button" onClick={() => choose(draft)} className="min-h-11 rounded-full border border-[#F5C518]/55 px-4 py-2 text-[#F5C518] hover:bg-[#F5C518]/10">{copy.save}</button>
-            <button type="button" onClick={() => choose({ analytics: true, external: true })} className="min-h-11 rounded-full bg-[#F5C518] px-4 py-2 text-[#071126] hover:bg-[#ffd94f]">{copy.accept}</button>
-          </div>
+          {expanded && (
+            <div className="mt-3 grid gap-2 border-t border-[#314595]/35 pt-3 text-[11px] sm:grid-cols-3">
+              <label className="flex items-center justify-between border border-[#314595]/40 px-2.5 py-2 text-white/55">
+                <span>{copy.necessary}</span>
+                <input type="checkbox" checked disabled className="accent-[#EC9731]" />
+              </label>
+              <label className="flex cursor-pointer items-center justify-between border border-[#314595]/40 px-2.5 py-2 text-white/85 hover:border-[#EC9731]/60">
+                <span>{copy.analytics}</span>
+                <input
+                  type="checkbox"
+                  checked={draft.analytics}
+                  onChange={(e) => setDraft({ ...draft, analytics: e.target.checked })}
+                  className="accent-[#EC9731]"
+                />
+              </label>
+              <label className="flex cursor-pointer items-center justify-between border border-[#314595]/40 px-2.5 py-2 text-white/85 hover:border-[#EC9731]/60">
+                <span>{copy.external}</span>
+                <input
+                  type="checkbox"
+                  checked={draft.external}
+                  onChange={(e) => setDraft({ ...draft, external: e.target.checked })}
+                  className="accent-[#EC9731]"
+                />
+              </label>
+            </div>
+          )}
         </div>
       )}
     </>

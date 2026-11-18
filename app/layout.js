@@ -1,4 +1,4 @@
-import { Poppins } from 'next/font/google'
+import { Montserrat } from 'next/font/google'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import ConsentManager from '@/components/consent-manager'
 import { SOCIAL_PROFILE_URLS } from '@/lib/social-links'
@@ -9,10 +9,11 @@ const siteName = 'Jared Durón Portfolio'
 const siteTitle = 'Jared Durón | Filmmaker, Fotografía y Diseño en Barcelona'
 const siteDescription = 'Filmmaker en Barcelona especializado en producción audiovisual, fotografía comercial y diseño gráfico para marcas, agencias, documentales y eventos.'
 
-const poppins = Poppins({
+const gothamFallback = Montserrat({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-primary',
+  weight: ['300', '400', '500', '600', '700', '800'],
+  style: ['normal', 'italic'],
+  variable: '--font-gotham',
   display: 'swap',
 })
 
@@ -71,7 +72,7 @@ export const metadata = {
 }
 
 export const viewport = {
-  themeColor: '#0A0A0A',
+  themeColor: '#0A1026',
   width: 'device-width',
   initialScale: 1,
 }
@@ -100,7 +101,7 @@ const websiteJsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es" className={poppins.variable}>
+    <html lang="es" className={gothamFallback.variable}>
       <head>
         <script
           type="application/ld+json"
@@ -111,7 +112,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
-      <body className="antialiased text-neutral-100 font-sans selection:bg-[#F5C518] selection:text-black">
+      <body className="antialiased text-white font-sans selection:bg-[#EC9731] selection:text-[#0A1026]">
         {children}
         <ConsentManager />
         <SpeedInsights />
