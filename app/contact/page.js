@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { ArrowUpRight, Mail, MessageCircle, MapPin } from 'lucide-react'
 import SiteHeader from '@/components/portfolio/site-header'
 import SiteFooter from '@/components/portfolio/site-footer'
 import { usePortfolioLocale } from '@/components/portfolio/locale-context'
@@ -9,10 +10,12 @@ import { trackEvent } from '@/lib/analytics'
 
 const COPY = {
   es: {
-    section: 'PRODUCCIÓN AUDIOVISUAL · FOTOGRAFÍA · DISEÑO',
-    region: 'BARCELONA, ESPAÑA & WORLDWIDE',
-    direct: 'CONTACTO DIRECTO',
-    formHeading: 'CONSULTA DE PROYECTO',
+    section: 'Contacto',
+    title: 'Hablemos de tu proyecto.',
+    sub: 'Disponible para producciones audiovisuales, fotografía comercial y diseño en Barcelona, España y proyectos internacionales.',
+    locationLabel: 'Ubicación',
+    locationVal: 'Barcelona, España · Worldwide',
+    formHeading: 'Envía un mensaje directo',
     name: 'Nombre',
     email: 'Email',
     message: 'Cuéntame sobre tu proyecto',
@@ -22,10 +25,12 @@ const COPY = {
     error: 'No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme por email.',
   },
   en: {
-    section: 'AUDIOVISUAL PRODUCTION · PHOTOGRAPHY · DESIGN',
-    region: 'BARCELONA, SPAIN & WORLDWIDE',
-    direct: 'DIRECT CONTACT',
-    formHeading: 'PROJECT INQUIRY',
+    section: 'Contact',
+    title: "Let's talk about your project.",
+    sub: 'Available for audiovisual production, commercial photography and design in Barcelona, Spain and worldwide.',
+    locationLabel: 'Location',
+    locationVal: 'Barcelona, Spain · Worldwide',
+    formHeading: 'Send a direct message',
     name: 'Name',
     email: 'Email',
     message: 'Tell me about your project',
@@ -35,10 +40,12 @@ const COPY = {
     error: 'Could not send message. Please try again or reach out via email.',
   },
   ca: {
-    section: 'PRODUCCIÓ AUDIOVISUAL · FOTOGRAFIA · DISSENY',
-    region: 'BARCELONA, ESPANYA & WORLDWIDE',
-    direct: 'CONTACTE DIRECTE',
-    formHeading: 'CONSULTA DE PROJECTE',
+    section: 'Contacte',
+    title: 'Parlem del teu projecte.',
+    sub: 'Disponible per a produccions audiovisuals, fotografia comercial i disseny a Barcelona, Espanya i projectes internacionals.',
+    locationLabel: 'Ubicació',
+    locationVal: 'Barcelona, Espanya · Worldwide',
+    formHeading: 'Envia un missatge directe',
     name: 'Nom',
     email: 'Email',
     message: 'Explica’m el teu projecte',
@@ -81,59 +88,81 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col text-white">
+    <div className="flex min-h-screen flex-col bg-black text-white">
       <SiteHeader />
 
-      {/* Centered ultra-minimal directory matching Alejandro H. Madrid /contact in ATLA palette */}
-      <main className="mx-auto w-full max-w-[640px] flex-1 px-6 pb-24 pt-32 md:pt-36">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#EC9731]">
-          {t.section}
-        </p>
-
-        <div className="mt-8 border-b border-[#314595]/45 pb-4">
-          <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-white/50">{t.region}</p>
-          <h1 className="mt-2 font-editorial italic text-3xl text-white md:text-4xl">
-            Jared Durón Studio
-          </h1>
-        </div>
-
-        {/* Direct Email & WhatsApp blocks */}
-        <div className="divide-y divide-[#314595]/40 border-b border-[#314595]/40">
-          <div className="py-6">
-            <p className="text-[13px] font-semibold text-white">Jared Durón</p>
-            <a
-              href="mailto:jaredmisaelduron@gmail.com"
-              className="mt-1.5 inline-block font-editorial italic text-xl text-[#EC9731] transition-colors hover:text-white md:text-2xl"
-            >
-              jaredmisaelduron@gmail.com
-            </a>
-            <p className="mt-2 font-mono-num text-[12px] text-white/55">+34 637 43 42 35</p>
-          </div>
-
-          <div className="py-6">
-            <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-white/45">{t.direct}</p>
-            <a
-              href="https://wa.me/34637434235?text=Hola%20Jared%2C%20me%20interesa%20trabajar%20contigo"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent('whatsapp_click', { location: 'contact_page' })}
-              className="mt-2 inline-flex items-center gap-2 font-editorial italic text-lg text-[#EC9731] transition-colors hover:text-white"
-            >
-              WhatsApp · +34 637 43 42 35
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-          </div>
-        </div>
-
-        {/* Minimal hairline contact form */}
-        <form onSubmit={onSubmit} className="mt-12 space-y-6">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#EC9731]">
-            {t.formHeading}
+      <main className="mx-auto w-full max-w-[1040px] flex-1 px-5 pb-24 pt-28 md:px-10 md:pt-36">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto max-w-2xl text-center"
+        >
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#EC9731]">
+            {t.section}
           </p>
+          <h1 className="mt-3 text-[clamp(2.4rem,5.5vw,4.2rem)] font-bold leading-[1.04] tracking-[-0.035em] text-apple-gradient">
+            {t.title}
+          </h1>
+          <p className="mt-4 text-[16px] leading-relaxed text-[#86868B] md:text-[18px]">
+            {t.sub}
+          </p>
+        </motion.div>
 
-          <div className="grid gap-6 sm:grid-cols-2">
+        {/* 3 Apple Bento Contact Cards */}
+        <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <a
+            href="mailto:jaredmisaelduron@gmail.com"
+            className="apple-card group rounded-3xl p-7 hover:-translate-y-1"
+          >
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#314595]/40 text-[#EC9731]">
+              <Mail className="h-5 w-5" />
+            </span>
+            <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#86868B]">Email</p>
+            <p className="mt-1.5 break-all text-[15px] font-bold text-white group-hover:text-[#EC9731]">
+              jaredmisaelduron@gmail.com
+            </p>
+          </a>
+
+          <a
+            href="https://wa.me/34637434235?text=Hola%20Jared%2C%20me%20interesa%20trabajar%20contigo"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent('whatsapp_click', { location: 'contact_page' })}
+            className="apple-card group rounded-3xl p-7 hover:-translate-y-1"
+          >
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#314595]/40 text-[#EC9731]">
+              <MessageCircle className="h-5 w-5" />
+            </span>
+            <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#86868B]">WhatsApp</p>
+            <p className="mt-1.5 flex items-center gap-1.5 text-[15px] font-bold text-white group-hover:text-[#EC9731]">
+              +34 637 43 42 35
+              <ArrowUpRight className="h-4 w-4" />
+            </p>
+          </a>
+
+          <div className="apple-card rounded-3xl p-7">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#314595]/40 text-[#EC9731]">
+              <MapPin className="h-5 w-5" />
+            </span>
+            <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#86868B]">
+              {t.locationLabel}
+            </p>
+            <p className="mt-1.5 text-[15px] font-bold text-white">
+              {t.locationVal}
+            </p>
+          </div>
+        </div>
+
+        {/* Clean Apple-style Form Card */}
+        <form onSubmit={onSubmit} className="apple-card mt-8 rounded-3xl p-7 md:p-10">
+          <h2 className="text-[20px] font-bold tracking-[-0.02em] text-white">
+            {t.formHeading}
+          </h2>
+
+          <div className="mt-6 grid gap-5 sm:grid-cols-2">
             <div>
-              <label htmlFor="c-name" className="block text-[10px] font-medium uppercase tracking-[0.2em] text-white/50">
+              <label htmlFor="c-name" className="block text-[12px] font-semibold text-white/70">
                 {t.name} *
               </label>
               <input
@@ -141,11 +170,11 @@ export default function ContactPage() {
                 required
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                className="mt-1 w-full border-b border-[#314595]/65 bg-transparent py-2.5 text-sm text-white outline-none focus:border-[#EC9731]"
+                className="mt-2 w-full rounded-2xl border border-white/[0.12] bg-black/50 px-4 py-3 text-[15px] text-white outline-none focus:border-[#EC9731]"
               />
             </div>
             <div>
-              <label htmlFor="c-email" className="block text-[10px] font-medium uppercase tracking-[0.2em] text-white/50">
+              <label htmlFor="c-email" className="block text-[12px] font-semibold text-white/70">
                 {t.email} *
               </label>
               <input
@@ -154,39 +183,41 @@ export default function ContactPage() {
                 required
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                className="mt-1 w-full border-b border-[#314595]/65 bg-transparent py-2.5 text-sm text-white outline-none focus:border-[#EC9731]"
+                className="mt-2 w-full rounded-2xl border border-white/[0.12] bg-black/50 px-4 py-3 text-[15px] text-white outline-none focus:border-[#EC9731]"
               />
             </div>
           </div>
 
-          <div>
-            <label htmlFor="c-message" className="block text-[10px] font-medium uppercase tracking-[0.2em] text-white/50">
+          <div className="mt-5">
+            <label htmlFor="c-message" className="block text-[12px] font-semibold text-white/70">
               {t.message} *
             </label>
             <textarea
               id="c-message"
               required
-              rows={3}
+              rows={4}
               value={form.message}
               onChange={(e) => setForm({ ...form, message: e.target.value })}
-              className="mt-1 w-full resize-none border-b border-[#314595]/65 bg-transparent py-2.5 text-sm text-white outline-none focus:border-[#EC9731]"
+              className="mt-2 w-full resize-none rounded-2xl border border-white/[0.12] bg-black/50 px-4 py-3 text-[15px] text-white outline-none focus:border-[#EC9731]"
             />
           </div>
 
           {status.text && (
-            <p className={`text-xs ${status.type === 'success' ? 'text-[#EC9731]' : 'text-red-400'}`}>
+            <p className={`mt-4 text-sm font-medium ${status.type === 'success' ? 'text-[#EC9731]' : 'text-red-400'}`}>
               {status.text}
             </p>
           )}
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="inline-flex items-center gap-2 bg-[#EC9731] px-6 py-3 text-[10px] font-bold uppercase tracking-[0.24em] text-[#090E21] transition-colors hover:bg-[#f6ab4f] disabled:opacity-50"
-          >
-            {loading ? t.sending : t.send}
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </button>
+          <div className="mt-7 flex justify-end">
+            <button
+              type="submit"
+              disabled={loading}
+              className="inline-flex items-center gap-2 rounded-full bg-[#EC9731] px-7 py-3.5 text-[13px] font-bold text-black hover:bg-[#f6ab4f] disabled:opacity-50"
+            >
+              {loading ? t.sending : t.send}
+              <ArrowUpRight className="h-4 w-4" />
+            </button>
+          </div>
         </form>
       </main>
 

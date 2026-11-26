@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { motion } from 'framer-motion'
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { PROJECTS } from '@/lib/projects'
 import SiteHeader from '@/components/portfolio/site-header'
 import { usePortfolioLocale } from '@/components/portfolio/locale-context'
@@ -35,7 +37,6 @@ export default function FeaturedHomePage() {
     ...PROJECTS.filter((p) => !FEATURED_IDS.includes(p.id)),
   ]
 
-  // Convert vertical wheel into smooth horizontal scroll on desktop (just like Alejandro H. Madrid)
   useEffect(() => {
     const el = trackRef.current
     if (!el) return undefined
@@ -57,6 +58,13 @@ export default function FeaturedHomePage() {
       window.removeEventListener('keydown', onKey)
     }
   }, [])
+
+  const scrollByPanel = (dir) => {
+    const el = trackRef.current
+    if (!el) return
+    const step = Math.max(320, Math.round(el.clientWidth * 0.66))
+    el.scrollBy({ left: dir * step, behavior: 'smooth' })
+  }
 
   const onMouseDown = (e) => {
     const el = trackRef.current
@@ -86,22 +94,22 @@ export default function FeaturedHomePage() {
 
   const dragHint =
     locale === 'en'
-      ? 'DRAG TO EXPLORE'
+      ? 'Drag to explore'
       : locale === 'ca'
-        ? 'ARROSSEGA PER EXPLORAR'
-        : 'ARRASTRA PARA EXPLORAR'
+        ? 'Arrossega per explorar'
+        : 'Arrastra para explorar'
+
+  const viewLabel =
+    locale === 'en' ? 'View' : locale === 'ca' ? 'Veure' : 'Ver proyecto'
 
   return (
-    <div className="relative h-[100svh] w-screen overflow-hidden bg-black text-[#F4F4F1]">
-      {/* Exact Alejandro H. Madrid transparent fixed header */}
+    <div className="relative h-[100svh] w-screen overflow-hidden bg-black text-white">
       <SiteHeader transparent />
 
-      {/* SEO h1 (screen-reader accessible, identical pattern to Alejandro H. Madrid) */}
       <h1 className="sr-only">
         Jared Durón — Filmmaker, Fotografía y Diseño Gráfico en Barcelona
       </h1>
 
-      {/* Full-viewport 100svh horizontal 3-column cinema triptych */}
       <main
         ref={trackRef}
         onMouseDown={onMouseDown}
@@ -116,7 +124,6 @@ export default function FeaturedHomePage() {
           const category = (project.category?.[locale] || project.category?.es || '')
             .split('·')[0]
             .trim()
-            .toUpperCase()
 
           return (
             <Link
@@ -129,51 +136,80 @@ export default function FeaturedHomePage() {
                   drag.current.moved = false
                 }
               }}
-              className="group relative h-[100svh] w-[85vw] shrink-0 overflow-hidden border-r border-black/80 bg-[#080808] sm:w-[50vw] lg:w-[33.3334vw]"
+              className="group relative h-[100svh] w-[86vw] shrink-0 overflow-hidden border-r border-white/[0.08] bg-[#060914] sm:w-[50vw] lg:w-[33.3334vw]"
             >
               <Image
                 src={project.cover}
                 alt={project.alt?.[locale] || project.title}
                 fill
-                sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 34vw"
+                sizes="(max-width: 640px) 86vw, (max-width: 1024px) 50vw, 34vw"
                 quality={90}
                 priority={idx < 3}
                 draggable={false}
-                className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.04]"
+                className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.045]"
               />
 
-              {/* Subtle top & bottom ATLA midnight gradients */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#070B1A]/65 via-transparent to-[#070B1A]/90 transition-opacity duration-500 group-hover:from-[#070B1A]/45" />
+              {/* Apple-grade stark readability gradient */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/92 transition-opacity duration-500 group-hover:from-black/45" />
 
-              {/* Top column index & category (just below fixed header) */}
-              <div className="pointer-events-none absolute inset-x-0 top-[76px] flex items-center justify-between px-6 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45 md:top-[82px] md:px-7">
-                <span className="font-mono-num text-[#EC9731]/85">{String(idx + 1).padStart(2, '0')}</span>
-                <span>{category}</span>
+              {/* Top pill metadata */}
+              <div className="pointer-events-none absolute inset-x-0 top-[72px] flex items-center justify-between px-6 md:px-7">
+                <span className="font-mono-num text-[11px] font-semibold text-[#EC9731]">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <span className="rounded-full border border-white/15 bg-black/45 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/85 backdrop-blur-md">
+                  {category}
+                </span>
               </div>
 
-              {/* Bottom Gotham Bold Italic title + credit line */}
-              <div className="absolute inset-x-0 bottom-0 px-6 pb-14 pt-20 md:px-7 md:pb-16">
-                <h2 className="font-editorial italic text-[clamp(1.6rem,2.2vw,2.35rem)] leading-[1.08] text-white transition-transform duration-500 group-hover:-translate-y-1">
+              {/* Bottom high-contrast Apple typography */}
+              <div className="absolute inset-x-0 bottom-0 px-6 pb-20 pt-24 md:px-7 md:pb-20">
+                <h2 className="text-[clamp(1.65rem,2.3vw,2.4rem)] font-bold leading-[1.06] tracking-[-0.03em] text-white transition-transform duration-500 group-hover:-translate-y-1">
                   {project.title}
                 </h2>
-                <p className="mt-2 text-[11px] font-light tracking-[0.04em] text-white/55">
-                  <span>{project.client ? `${project.client} · ` : ''}</span>
-                  <strong className="font-semibold text-[#EC9731]/90">
-                    {project.role || project.year}
-                  </strong>
-                </p>
+                <div className="mt-2.5 flex items-center justify-between gap-3">
+                  <p className="truncate text-[12px] font-normal text-white/65">
+                    <span>{project.client ? `${project.client} · ` : ''}</span>
+                    <span className="font-semibold text-[#EC9731]">{project.role || project.year}</span>
+                  </p>
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white/15 px-3 py-1 text-[10px] font-semibold text-white opacity-0 backdrop-blur-md transition-all duration-300 group-hover:opacity-100">
+                    {viewLabel}
+                    <ArrowUpRight className="h-3 w-3" />
+                  </span>
+                </div>
               </div>
             </Link>
           )
         })}
       </main>
 
-      {/* Bottom-center subtle cue: DRAG TO EXPLORE */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-5 z-30 flex justify-center">
-        <span className="text-[9px] font-medium uppercase tracking-[0.32em] text-white/40">
+      {/* Apple-style floating frosted glass dock at bottom center */}
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.2 }}
+        className="fixed bottom-5 left-1/2 z-30 flex -translate-x-1/2 items-center gap-3 rounded-full border border-white/15 bg-black/65 px-2.5 py-1.5 backdrop-blur-2xl"
+      >
+        <button
+          type="button"
+          onClick={() => scrollByPanel(-1)}
+          aria-label="Anterior"
+          className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-white hover:bg-[#EC9731] hover:text-black"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+        </button>
+        <span className="px-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/75 whitespace-nowrap">
           {dragHint}
         </span>
-      </div>
+        <button
+          type="button"
+          onClick={() => scrollByPanel(1)}
+          aria-label="Siguiente"
+          className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-white hover:bg-[#EC9731] hover:text-black"
+        >
+          <ArrowRight className="h-3.5 w-3.5" />
+        </button>
+      </motion.div>
     </div>
   )
 }

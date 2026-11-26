@@ -3,21 +3,21 @@
 @tailwind utilities;
 
 :root {
-  /* ATLA Color Palette */
+  /* ATLA + Apple Pro High-Contrast System */
   --atla-blue-light: #314595;
   --atla-blue-deep: #223488;
   --atla-accent: #EC9731;
   --atla-white: #FFFFFF;
 
-  --bg: #090E21;
-  --surface: #111A3A;
-  --fg: #FFFFFF;
-  --muted: rgba(255, 255, 255, 0.62);
-  --line: rgba(49, 69, 149, 0.42);
-  --accent: #EC9731;
-  --color-accent: #EC9731;
-  --font-primary: 'Gotham', var(--font-gotham), 'Montserrat', system-ui, -apple-system, sans-serif;
-  --css-build-version: 20261118-atla;
+  --apple-black: #000000;
+  --apple-surface: #0D1224;
+  --apple-card: #111831;
+  --apple-light: #F5F5F7;
+  --apple-ink: #1D1D1F;
+  --apple-muted: #86868B;
+
+  --font-primary: 'Gotham', var(--font-gotham), 'Montserrat', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  --css-build-version: 20261126-apple-atla;
 }
 
 * {
@@ -27,20 +27,20 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #090E21;
+  background-color: #000000;
   color-scheme: dark;
 }
 
-/* Custom ATLA scrollbar */
+/* Minimal Apple-style scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #090E21;
+  background: #000000;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(49, 69, 149, 0.65);
+  background: rgba(255, 255, 255, 0.18);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -49,12 +49,8 @@ html {
 
 body {
   font-family: var(--font-primary);
-  background:
-    radial-gradient(ellipse 75% 65% at 88% 18%, rgba(49, 69, 149, 0.38), transparent 62%),
-    radial-gradient(ellipse 70% 60% at 12% 85%, rgba(34, 52, 136, 0.32), transparent 65%),
-    linear-gradient(155deg, #070B1A 0%, #0C132E 52%, #131E4A 100%);
-  background-attachment: fixed;
-  color: #FFFFFF;
+  background-color: #000000;
+  color: #F5F5F7;
   min-height: 100vh;
   overflow-x: clip;
 }
@@ -63,30 +59,47 @@ body {
 .font-editorial {
   font-family: var(--font-primary);
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
 }
 
 .font-display {
   font-family: var(--font-primary);
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
 }
 
-.text-accent {
-  color: #EC9731;
+/* Apple-style subtle ATLA gradient text for hero accents */
+.text-apple-gradient {
+  background: linear-gradient(110deg, #FFFFFF 0%, #D8E0FF 48%, #EC9731 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Apple Pro elevated bento surface */
+.apple-card {
+  background: linear-gradient(180deg, rgba(22, 31, 66, 0.72) 0%, rgba(11, 16, 36, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease,
+              box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.apple-card:hover {
+  border-color: rgba(236, 151, 49, 0.42);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(49, 69, 149, 0.35);
 }
 
 .font-mono-num {
   font-variant-numeric: tabular-nums;
   font-family: var(--font-primary);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
 }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
 :focus-visible {
-  outline: 1.5px solid #EC9731;
+  outline: 2px solid #EC9731;
   outline-offset: 3px;
 }
 
@@ -102,7 +115,7 @@ a, button, input, select, textarea {
 
 ::selection {
   background: #EC9731;
-  color: #090E21;
+  color: #000000;
   text-shadow: none;
 }
 

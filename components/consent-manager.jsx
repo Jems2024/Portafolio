@@ -7,7 +7,7 @@ import { useConsent } from '@/hooks/use-consent'
 
 const COPY = {
   es: {
-    short: 'Usamos cookies esenciales y opcionales (analítica y contenido externo).',
+    short: 'Usamos cookies esenciales y opcionales para analítica y contenido externo.',
     configure: 'Configurar',
     hide: 'Ocultar',
     necessary: 'Necesarias',
@@ -29,7 +29,7 @@ const COPY = {
     accept: 'Accept',
   },
   ca: {
-    short: 'Fem servir cookies essencials i opcionals (analítica i contingut extern).',
+    short: 'Fem servir cookies essencials i opcionals per a analítica i contingut extern.',
     configure: 'Configurar',
     hide: 'Amagar',
     necessary: 'Necessàries',
@@ -108,23 +108,23 @@ export default function ConsentManager() {
           role="dialog"
           aria-modal="false"
           aria-label="Privacy preferences"
-          className="fixed bottom-3 left-1/2 z-[110] w-[calc(100%-24px)] max-w-2xl -translate-x-1/2 border border-[#314595]/60 bg-[#0A1026]/95 px-4 py-2.5 text-white shadow-[0_18px_50px_rgba(0,0,0,0.75)] backdrop-blur-xl"
+          className="fixed bottom-4 left-1/2 z-[110] w-[calc(100%-24px)] max-w-2xl -translate-x-1/2 rounded-2xl border border-white/15 bg-[#0B1022]/95 px-5 py-3 text-white shadow-[0_24px_60px_rgba(0,0,0,0.75)] backdrop-blur-2xl"
         >
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[11px] font-light leading-snug text-white/75">{copy.short}</p>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-[12px] leading-snug text-white/75">{copy.short}</p>
 
-            <div className="flex shrink-0 flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em]">
+            <div className="flex shrink-0 flex-wrap items-center gap-2 text-[11px] font-semibold">
               <button
                 type="button"
                 onClick={() => setExpanded((prev) => !prev)}
-                className="px-1 text-white/55 underline-offset-4 hover:text-white hover:underline"
+                className="px-2 py-1 text-white/55 hover:text-white"
               >
                 {expanded ? copy.hide : copy.configure}
               </button>
               <button
                 type="button"
                 onClick={() => choose({ analytics: false, external: false })}
-                className="border border-[#314595]/70 px-2.5 py-1.5 text-white/80 hover:border-white hover:text-white"
+                className="rounded-full border border-white/15 px-3.5 py-1.5 text-white/80 hover:border-white/40 hover:text-white"
               >
                 {copy.reject}
               </button>
@@ -132,7 +132,7 @@ export default function ConsentManager() {
                 <button
                   type="button"
                   onClick={() => choose(draft)}
-                  className="bg-[#EC9731] px-3 py-1.5 font-bold text-[#090E21] hover:bg-[#f6ab4f]"
+                  className="rounded-full bg-[#EC9731] px-4 py-1.5 text-black hover:bg-[#f6ab4f]"
                 >
                   {copy.save}
                 </button>
@@ -140,7 +140,7 @@ export default function ConsentManager() {
                 <button
                   type="button"
                   onClick={() => choose({ analytics: true, external: true })}
-                  className="bg-[#EC9731] px-3 py-1.5 font-bold text-[#090E21] hover:bg-[#f6ab4f]"
+                  className="rounded-full bg-white px-4 py-1.5 text-black hover:bg-[#EC9731]"
                 >
                   {copy.accept}
                 </button>
@@ -149,12 +149,12 @@ export default function ConsentManager() {
           </div>
 
           {expanded && (
-            <div className="mt-3 grid gap-2 border-t border-[#314595]/35 pt-3 text-[11px] sm:grid-cols-3">
-              <label className="flex items-center justify-between border border-[#314595]/40 px-2.5 py-2 text-white/55">
+            <div className="mt-3 grid gap-2 border-t border-white/10 pt-3 text-[12px] sm:grid-cols-3">
+              <label className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-white/50">
                 <span>{copy.necessary}</span>
                 <input type="checkbox" checked disabled className="accent-[#EC9731]" />
               </label>
-              <label className="flex cursor-pointer items-center justify-between border border-[#314595]/40 px-2.5 py-2 text-white/85 hover:border-[#EC9731]/60">
+              <label className="flex cursor-pointer items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-white/85 hover:border-white/25">
                 <span>{copy.analytics}</span>
                 <input
                   type="checkbox"
@@ -163,7 +163,7 @@ export default function ConsentManager() {
                   className="accent-[#EC9731]"
                 />
               </label>
-              <label className="flex cursor-pointer items-center justify-between border border-[#314595]/40 px-2.5 py-2 text-white/85 hover:border-[#EC9731]/60">
+              <label className="flex cursor-pointer items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-white/85 hover:border-white/25">
                 <span>{copy.external}</span>
                 <input
                   type="checkbox"

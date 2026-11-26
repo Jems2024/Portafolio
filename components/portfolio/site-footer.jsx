@@ -11,8 +11,8 @@ export default function SiteFooter() {
   const privacyLabel = locale === 'en' ? 'Privacy' : locale === 'ca' ? 'Privacitat' : 'Privacidad'
 
   return (
-    <footer className="border-t border-[#314595]/35 bg-[#070B1A]/90 px-6 py-8 md:px-10">
-      <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-4 text-[10px] font-medium uppercase tracking-[0.22em] text-white/50 sm:flex-row sm:items-center">
+    <footer className="border-t border-white/[0.08] bg-[#000000] px-6 py-10 md:px-10">
+      <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-4 text-[12px] text-[#86868B] sm:flex-row sm:items-center">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           {SOCIAL_LINKS.map((social) => (
             <a
@@ -20,23 +20,25 @@ export default function SiteFooter() {
               href={social.url}
               target="_blank"
               rel="me noopener noreferrer"
-              className="transition-colors hover:text-[#EC9731]"
+              className="transition-colors hover:text-white"
             >
               {social.name}
             </a>
           ))}
-          <Link href="/contact" className="transition-colors hover:text-[#EC9731]">
+          <Link href="/contact" className="transition-colors hover:text-white">
             {contactLabel}
           </Link>
           <button
             type="button"
             onClick={openConsentPreferences}
-            className="uppercase transition-colors hover:text-[#EC9731]"
+            className="transition-colors hover:text-white"
           >
             {privacyLabel}
           </button>
         </div>
-        <div className="text-white/40">FILMMAKER · BARCELONA · SPAIN</div>
+        <div className="text-[11px] tracking-[0.04em] text-[#86868B]">
+          © {new Date().getFullYear()} Jared Durón · Barcelona
+        </div>
       </div>
     </footer>
   )

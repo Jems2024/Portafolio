@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Expand } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Expand } from 'lucide-react'
 import PhotoLightbox from './photo-lightbox'
 import SiteHeader from './site-header'
 import SiteFooter from './site-footer'
@@ -12,6 +12,7 @@ import { usePortfolioLocale } from './locale-context'
 
 const COPY = {
   es: {
+    back: 'Volver a proyectos',
     client: 'Cliente',
     year: 'Año',
     location: 'Ubicación',
@@ -23,6 +24,7 @@ const COPY = {
     videoLabel: 'Pieza',
   },
   en: {
+    back: 'Back to works',
     client: 'Client',
     year: 'Year',
     location: 'Location',
@@ -34,6 +36,7 @@ const COPY = {
     videoLabel: 'Reel',
   },
   ca: {
+    back: 'Tornar a projectes',
     client: 'Client',
     year: 'Any',
     location: 'Ubicació',
@@ -65,20 +68,30 @@ export default function ProjectDetailClient({ project, relatedProjects = [] }) {
     galleryImages.length > 1 || (!videoEmbeds.length && galleryImages.length >= 1)
 
   return (
-    <div className="min-h-screen text-white">
+    <div className="min-h-screen bg-black text-white">
       <SiteHeader />
 
-      {/* Exact Alejandro H. Madrid project page layout in ATLA palette */}
-      <main className="mx-auto max-w-[1160px] px-5 pb-20 pt-24 md:px-10 md:pt-28">
-        {/* Main Cinema Stage: 16:9 Video OR Full-Bleed Still */}
+      <main className="mx-auto max-w-[1160px] px-5 pb-24 pt-24 md:px-10 md:pt-28">
+        {/* Back pill */}
+        <div className="mb-6">
+          <Link
+            href="/works"
+            className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.04] px-4 py-1.5 text-[12px] font-medium text-white/75 hover:border-white/30 hover:text-white"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            {t.back}
+          </Link>
+        </div>
+
+        {/* Apple Cinema Theater Stage */}
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
         >
           {videoEmbeds.length > 0 ? (
             <div>
-              <div className="relative aspect-video w-full overflow-hidden border border-[#314595]/40 bg-black">
+              <div className="relative aspect-video w-full overflow-hidden rounded-3xl border border-white/[0.1] bg-black shadow-[0_30px_90px_rgba(0,0,0,0.85)]">
                 <iframe
                   key={videoEmbeds[activeVideo]}
                   src={videoEmbeds[activeVideo]}
@@ -97,10 +110,10 @@ export default function ProjectDetailClient({ project, relatedProjects = [] }) {
                       key={idx}
                       type="button"
                       onClick={() => setActiveVideo(idx)}
-                      className={`border px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] transition-colors ${
+                      className={`rounded-full px-4 py-2 text-[12px] font-semibold transition-colors ${
                         activeVideo === idx
-                          ? 'border-[#EC9731] bg-[#EC9731] text-[#090E21]'
-                          : 'border-[#314595]/60 text-white/65 hover:border-white hover:text-white'
+                          ? 'bg-[#EC9731] text-black'
+                          : 'border border-white/15 bg-white/[0.04] text-white/70 hover:text-white'
                       }`}
                     >
                       {t.videoLabel} {String(idx + 1).padStart(2, '0')}
@@ -113,7 +126,7 @@ export default function ProjectDetailClient({ project, relatedProjects = [] }) {
             <button
               type="button"
               onClick={() => setLightboxIndex(0)}
-              className="group relative block aspect-[16/10] w-full overflow-hidden border border-[#314595]/40 bg-[#070B1A] text-left"
+              className="group relative block aspect-[16/10] w-full overflow-hidden rounded-3xl border border-white/[0.1] bg-[#0B1022] text-left shadow-[0_30px_90px_rgba(0,0,0,0.85)]"
               aria-label={`${project.title} — ${t.galleryHint}`}
             >
               <Image
@@ -125,89 +138,93 @@ export default function ProjectDetailClient({ project, relatedProjects = [] }) {
                 priority
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
               />
-              <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 border border-[#314595]/70 bg-[#090E21]/85 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-sm">
-                <Expand className="h-3 w-3 text-[#EC9731]" />
+              <span className="absolute bottom-5 right-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/70 px-4 py-2 text-[11px] font-semibold text-white backdrop-blur-md">
+                <Expand className="h-3.5 w-3.5 text-[#EC9731]" />
                 Full Screen
               </span>
             </button>
           )}
         </motion.div>
 
-        {/* Title + Amber Credit + Calm Editorial Text */}
-        <section className="mt-9">
-          <div className="flex flex-wrap items-center gap-4">
-            <h1 className="font-editorial text-[clamp(2rem,3.8vw,3.1rem)] leading-[1.08] text-white">
-              {project.title}
-            </h1>
+        {/* Stark Apple Typography & Metadata Bento */}
+        <section className="mt-12">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p className="text-[12px] font-semibold text-[#EC9731]">
+                {project.role || category}
+              </p>
+              <h1 className="mt-1.5 text-[clamp(2rem,4.4vw,3.5rem)] font-bold leading-[1.06] tracking-[-0.03em] text-white">
+                {project.title}
+              </h1>
+            </div>
             {project.behanceUrl && (
               <a
                 href={project.behanceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 bg-[#EC9731] px-3.5 py-1.5 text-[11px] font-bold text-[#090E21] transition-colors hover:bg-[#f6ab4f]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#EC9731] px-5 py-2.5 text-[12px] font-bold text-black hover:bg-[#f6ab4f]"
               >
                 {t.viewBehance}
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-4 w-4" />
               </a>
             )}
           </div>
 
-          <p className="mt-1.5 text-base font-medium italic text-[#EC9731]">
-            {project.role || category}
-          </p>
-
-          <p className="mt-6 max-w-[740px] text-[15px] font-light leading-[1.82] text-white/75">
+          <p className="mt-6 max-w-[780px] text-[16px] leading-[1.8] text-[#A1A1A6] md:text-[17px]">
             {description}
           </p>
 
-          {/* Subtle single-row metadata */}
-          <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 border-t border-[#314595]/40 pt-6 text-xs">
+          <dl className="apple-card mt-10 grid grid-cols-2 gap-6 rounded-3xl p-6 sm:grid-cols-4 md:p-7">
             {project.client && (
               <div>
-                <dt className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">{t.client}</dt>
-                <dd className="mt-1 text-white/90">{project.client}</dd>
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#86868B]">{t.client}</dt>
+                <dd className="mt-1.5 text-[15px] font-bold text-white">{project.client}</dd>
               </div>
             )}
             {project.year && (
               <div>
-                <dt className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">{t.year}</dt>
-                <dd className="mt-1 font-mono-num text-white/90">{project.year}</dd>
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#86868B]">{t.year}</dt>
+                <dd className="mt-1.5 font-mono-num text-[15px] font-bold text-white">{project.year}</dd>
               </div>
             )}
             {project.location && (
               <div>
-                <dt className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">{t.location}</dt>
-                <dd className="mt-1 text-white/90">{project.location}</dd>
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#86868B]">{t.location}</dt>
+                <dd className="mt-1.5 text-[15px] font-bold text-white">{project.location}</dd>
               </div>
             )}
             {project.tools?.length > 0 && (
               <div>
-                <dt className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">{t.tools}</dt>
-                <dd className="mt-1 text-white/90">{project.tools.join(' · ')}</dd>
+                <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#86868B]">{t.tools}</dt>
+                <dd className="mt-1.5 text-[14px] font-semibold text-white">{project.tools.join(' · ')}</dd>
               </div>
             )}
           </dl>
         </section>
 
-        {/* Editorial Photo Gallery */}
+        {/* Scroll-revealed Apple Editorial Gallery */}
         {showEditorialGallery && (
-          <section className="mt-14 border-t border-[#314595]/40 pt-10">
+          <section className="mt-16 border-t border-white/[0.08] pt-12">
             <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#EC9731]">
+              <h2 className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#EC9731]">
                 {t.gallery} ({String(galleryImages.length).padStart(2, '0')})
               </h2>
-              <span className="text-[11px] text-white/45">{t.galleryHint}</span>
+              <span className="text-[12px] text-[#86868B]">{t.galleryHint}</span>
             </div>
 
-            <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {galleryImages.map((src, idx) => {
                 const fullSpan = idx % 3 === 0
                 return (
-                  <button
+                  <motion.button
                     key={`${src}-${idx}`}
                     type="button"
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.5 }}
                     onClick={() => setLightboxIndex(idx)}
-                    className={`group relative block w-full overflow-hidden bg-[#070B1A] text-left ${
+                    className={`group relative block w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B1022] text-left ${
                       fullSpan ? 'aspect-[16/10] md:col-span-2' : 'aspect-[4/3]'
                     }`}
                   >
@@ -219,25 +236,25 @@ export default function ProjectDetailClient({ project, relatedProjects = [] }) {
                       quality={90}
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
-                  </button>
+                  </motion.button>
                 )
               })}
             </div>
           </section>
         )}
 
-        {/* Exact Alejandro H. Madrid "MORE PROJECTS" 3-column grid */}
+        {/* More Projects */}
         {relatedProjects.length > 0 && (
-          <section className="mt-16 border-t border-[#314595]/40 pt-10">
-            <h2 className="mb-6 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#EC9731]">
+          <section className="mt-20 border-t border-white/[0.08] pt-12">
+            <h2 className="mb-7 text-[12px] font-bold uppercase tracking-[0.2em] text-[#EC9731]">
               {t.moreProjects}
             </h2>
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {relatedProjects.map((item) => (
                 <Link
                   key={item.id}
                   href={`/proyectos/${item.id}`}
-                  className="group relative block aspect-[16/10] overflow-hidden bg-[#070B1A]"
+                  className="group relative block aspect-[16/10] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B1022]"
                 >
                   <Image
                     src={item.cover}
@@ -247,12 +264,12 @@ export default function ProjectDetailClient({ project, relatedProjects = [] }) {
                     quality={85}
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070B1A]/90 via-[#070B1A]/20 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-4">
-                    <h3 className="font-editorial italic text-lg leading-tight text-white">
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 p-5">
+                    <h3 className="text-[17px] font-bold leading-tight tracking-[-0.02em] text-white">
                       {item.title}
                     </h3>
-                    <p className="mt-1 text-[9px] font-medium uppercase tracking-[0.22em] text-[#EC9731]/85">
+                    <p className="mt-1 text-[11px] font-semibold text-[#EC9731]">
                       {item.client} · {item.year}
                     </p>
                   </div>

@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { motion, AnimatePresence } from 'framer-motion'
+import { ArrowUpRight } from 'lucide-react'
 import { PROJECTS } from '@/lib/projects'
 import SiteHeader from '@/components/portfolio/site-header'
 import SiteFooter from '@/components/portfolio/site-footer'
@@ -32,31 +33,37 @@ const DOC_IDS = ['pallapupas-videos', 'ayudas-invisibles-bts', 'el-agua-es-lo-qu
 
 const LABELS = {
   es: {
-    works: 'PROYECTOS',
-    all: 'TODOS',
-    filmmaking: 'FILMMAKING',
-    documentary: 'DOCUMENTAL',
-    events: 'EVENTOS',
-    photography: 'FOTOGRAFÍA',
-    design: 'DISEÑO GRÁFICO',
+    eyebrow: 'Archivo seleccionado',
+    heading: 'Proyectos.',
+    sub: 'Producción audiovisual, fotografía comercial y diseño gráfico con foco en claridad, ritmo y detalle.',
+    all: 'Todos',
+    filmmaking: 'Filmmaking',
+    documentary: 'Documental',
+    events: 'Eventos',
+    photography: 'Fotografía',
+    design: 'Diseño Gráfico',
   },
   en: {
-    works: 'WORKS',
-    all: 'ALL',
-    filmmaking: 'FILMMAKING',
-    documentary: 'DOCUMENTARY',
-    events: 'EVENTS',
-    photography: 'PHOTOGRAPHY',
-    design: 'GRAPHIC DESIGN',
+    eyebrow: 'Selected archive',
+    heading: 'Works.',
+    sub: 'Audiovisual production, commercial photography and graphic design crafted with clarity, rhythm and precision.',
+    all: 'All',
+    filmmaking: 'Filmmaking',
+    documentary: 'Documentary',
+    events: 'Events',
+    photography: 'Photography',
+    design: 'Graphic Design',
   },
   ca: {
-    works: 'PROJECTES',
-    all: 'TOTS',
-    filmmaking: 'FILMMAKING',
-    documentary: 'DOCUMENTAL',
-    events: 'ESDEVENIMENTS',
-    photography: 'FOTOGRAFIA',
-    design: 'DISSENY GRÀFIC',
+    eyebrow: 'Arxiu seleccionat',
+    heading: 'Projectes.',
+    sub: 'Producció audiovisual, fotografia comercial i disseny gràfic amb focus en claredat, ritme i detall.',
+    all: 'Tots',
+    filmmaking: 'Filmmaking',
+    documentary: 'Documental',
+    events: 'Esdeveniments',
+    photography: 'Fotografia',
+    design: 'Disseny Gràfic',
   },
 }
 
@@ -71,11 +78,13 @@ function matchesFilter(project, filter) {
 }
 
 function WorksTile({ project, locale, large = false }) {
+  const category = (project.category?.[locale] || project.category?.es || '').split('·')[0].trim()
+
   return (
     <Link
       href={`/proyectos/${project.id}`}
-      className={`group relative block w-full overflow-hidden bg-[#0A0A0A] ${
-        large ? 'aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[470px]' : 'aspect-[16/10] lg:min-h-[234px]'
+      className={`group relative block w-full overflow-hidden rounded-3xl border border-white/[0.08] bg-[#0B1022] transition-all duration-500 hover:border-[#EC9731]/45 hover:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] ${
+        large ? 'aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[480px]' : 'aspect-[16/10] lg:min-h-[234px]'
       }`}
     >
       <Image
@@ -87,15 +96,26 @@ function WorksTile({ project, locale, large = false }) {
         className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
       />
 
-      {/* Clean image by default (exact Alejandro H. Madrid /works); title reveals gracefully on hover */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-0 transition-opacity duration-400 group-hover:opacity-100" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 opacity-0 transition-all duration-400 group-hover:translate-y-0 group-hover:opacity-100 translate-y-1.5 md:p-6">
-        <h2 className={`font-editorial italic leading-[1.05] text-white ${large ? 'text-2xl md:text-4xl' : 'text-xl md:text-2xl'}`}>
-          {project.title}
-        </h2>
-        <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-white/60">
-          {project.client} · {project.year}
-        </p>
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/88 via-black/15 to-transparent opacity-80 transition-opacity duration-400 group-hover:opacity-95" />
+
+      <div className="absolute left-5 top-5">
+        <span className="rounded-full border border-white/15 bg-black/50 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/85 backdrop-blur-md">
+          {category}
+        </span>
+      </div>
+
+      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
+        <div className="min-w-0">
+          <h2 className={`font-bold leading-[1.08] tracking-[-0.025em] text-white ${large ? 'text-2xl md:text-3xl' : 'text-lg md:text-xl'}`}>
+            {project.title}
+          </h2>
+          <p className="mt-1 truncate text-[12px] text-white/65">
+            {project.client} · <span className="font-semibold text-[#EC9731]">{project.year}</span>
+          </p>
+        </div>
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/12 text-white backdrop-blur-md transition-all duration-300 group-hover:bg-[#EC9731] group-hover:text-black">
+          <ArrowUpRight className="h-4 w-4" />
+        </span>
       </div>
     </Link>
   )
@@ -136,41 +156,65 @@ export default function WorksPage() {
   ]
 
   return (
-    <div className="min-h-screen text-white">
+    <div className="min-h-screen bg-black text-white">
       <SiteHeader />
 
-      <main className="mx-auto max-w-[1260px] px-4 pb-20 pt-24 md:px-10 md:pt-28">
-        {/* Exact Alejandro H. Madrid minimal underlined category bar in ATLA palette */}
-        <div className="mb-7 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-[10px] font-semibold uppercase tracking-[0.22em]">
-          <span className="text-white/40">{t.works}</span>
-          {tabs.map((tab) => {
-            const active = filter === tab.id
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setFilter(tab.id)}
-                className={`pb-1 transition-colors ${
-                  active
-                    ? 'border-b-2 border-[#EC9731] text-white'
-                    : 'border-b-2 border-transparent text-white/45 hover:text-white/85'
-                }`}
-              >
-                {tab.label}
-              </button>
-            )
-          })}
+      <main className="mx-auto max-w-[1260px] px-5 pb-24 pt-28 md:px-10 md:pt-32">
+        {/* Apple-style stark centered intro */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto max-w-2xl text-center"
+        >
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#EC9731]">
+            {t.eyebrow}
+          </p>
+          <h1 className="mt-3 text-[clamp(2.5rem,5.5vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.035em] text-white">
+            {t.heading}
+          </h1>
+          <p className="mt-4 text-[16px] font-normal leading-relaxed text-[#86868B] md:text-[18px]">
+            {t.sub}
+          </p>
+        </motion.div>
+
+        {/* Apple sliding frosted glass pill filter bar */}
+        <div className="mt-10 flex justify-center">
+          <div className="inline-flex flex-wrap items-center justify-center gap-1 rounded-3xl border border-white/[0.1] bg-white/[0.05] p-1.5 backdrop-blur-xl sm:rounded-full">
+            {tabs.map((tab) => {
+              const active = filter === tab.id
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setFilter(tab.id)}
+                  className={`relative rounded-full px-4 py-2 text-[12px] font-semibold tracking-[-0.01em] transition-colors ${
+                    active ? 'text-black' : 'text-white/65 hover:text-white'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="appleWorksPill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 rounded-full bg-white"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              )
+            })}
+          </div>
         </div>
 
-        {/* Exact Alejandro H. Madrid zero-radius alternating asymmetric cinema mosaic */}
+        {/* Apple Bento asymmetric mosaic */}
         <AnimatePresence mode="wait">
           <motion.div
             key={filter}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.28 }}
-            className="space-y-[2px]"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-12 space-y-4"
           >
             {chunks.map((group, idx) => {
               const reversed = idx % 2 === 1
@@ -178,10 +222,10 @@ export default function WorksPage() {
               if (group.length === 3) {
                 const [heroItem, sideA, sideB] = group
                 return (
-                  <div key={`${filter}-${idx}`} className="grid grid-cols-1 gap-[2px] lg:grid-cols-12">
+                  <div key={`${filter}-${idx}`} className="grid grid-cols-1 gap-4 lg:grid-cols-12">
                     {reversed ? (
                       <>
-                        <div className="grid grid-cols-1 gap-[2px] sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1">
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1">
                           <WorksTile project={sideA} locale={locale} />
                           <WorksTile project={sideB} locale={locale} />
                         </div>
@@ -194,7 +238,7 @@ export default function WorksPage() {
                         <div className="lg:col-span-8">
                           <WorksTile project={heroItem} locale={locale} large />
                         </div>
-                        <div className="grid grid-cols-1 gap-[2px] sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1">
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1">
                           <WorksTile project={sideA} locale={locale} />
                           <WorksTile project={sideB} locale={locale} />
                         </div>
@@ -206,7 +250,7 @@ export default function WorksPage() {
 
               if (group.length === 2) {
                 return (
-                  <div key={`${filter}-${idx}`} className="grid grid-cols-1 gap-[2px] md:grid-cols-2">
+                  <div key={`${filter}-${idx}`} className="grid grid-cols-1 gap-4 md:grid-cols-2">
                     {group.map((item) => (
                       <WorksTile key={item.id} project={item} locale={locale} />
                     ))}
