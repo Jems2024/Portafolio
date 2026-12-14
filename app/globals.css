@@ -3,21 +3,21 @@
 @tailwind utilities;
 
 :root {
-  /* ATLA + Apple Pro High-Contrast System */
+  /* ATLA Brand + Apple 2027 High-Contrast Design System */
   --atla-blue-light: #314595;
   --atla-blue-deep: #223488;
   --atla-accent: #EC9731;
   --atla-white: #FFFFFF;
 
-  --apple-black: #000000;
-  --apple-surface: #0D1224;
-  --apple-card: #111831;
+  --apple-obsidian: #07080C;
+  --apple-surface: #0E1220;
+  --apple-card: #111628;
   --apple-light: #F5F5F7;
   --apple-ink: #1D1D1F;
   --apple-muted: #86868B;
 
-  --font-primary: 'Gotham', var(--font-gotham), 'Montserrat', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
-  --css-build-version: 20261126-apple-atla;
+  --font-primary: 'Gotham', var(--font-gotham), 'Montserrat', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', sans-serif;
+  --css-build-version: 202701-apple-liquid-glass;
 }
 
 * {
@@ -27,17 +27,16 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #000000;
+  background-color: #07080C;
   color-scheme: dark;
 }
 
-/* Minimal Apple-style scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #000000;
+  background: #07080C;
 }
 ::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.18);
@@ -49,13 +48,12 @@ html {
 
 body {
   font-family: var(--font-primary);
-  background-color: #000000;
+  background-color: #07080C;
   color: #F5F5F7;
-  min-height: 100vh;
+  min-height: 100svh;
   overflow-x: clip;
 }
 
-/* Gotham Display & Editorial Variations */
 .font-editorial {
   font-family: var(--font-primary);
   font-weight: 700;
@@ -65,52 +63,82 @@ body {
 .font-display {
   font-family: var(--font-primary);
   font-weight: 800;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.038em;
 }
 
-/* Apple-style subtle ATLA gradient text for hero accents */
-.text-apple-gradient {
-  background: linear-gradient(110deg, #FFFFFF 0%, #D8E0FF 48%, #EC9731 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Liquid Glass — strictly reserved for navigation bars & floating controls */
+.liquid-glass {
+  background: rgba(10, 13, 22, 0.72);
+  -webkit-backdrop-filter: saturate(185%) blur(26px);
+  backdrop-filter: saturate(185%) blur(26px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 18px 44px -12px rgba(0, 0, 0, 0.65);
 }
 
-/* Apple Pro elevated bento surface */
+/* Apple Pro dark bento surface (non-blurred solid depth with inner specular edge) */
 .apple-card {
-  background: linear-gradient(180deg, rgba(22, 31, 66, 0.72) 0%, rgba(11, 16, 36, 0.92) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.35s ease,
-              box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  background: linear-gradient(180deg, #13192E 0%, #0B0F1D 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 .apple-card:hover {
-  border-color: rgba(236, 151, 49, 0.42);
-  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(49, 69, 149, 0.35);
+  border-color: rgba(236, 151, 49, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 24px 56px -20px rgba(0, 0, 0, 0.82);
+}
+
+/* Modern CSS :has() interactive parent elevation when child input is focused */
+.apple-field-group:has(input:focus, textarea:focus, select:focus) {
+  border-color: #EC9731;
+  box-shadow: 0 0 0 3px rgba(236, 151, 49, 0.15);
 }
 
 .font-mono-num {
   font-variant-numeric: tabular-nums;
   font-family: var(--font-primary);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
 }
 
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
 
 :focus-visible {
   outline: 2px solid #EC9731;
   outline-offset: 3px;
 }
 
-.text-balance { text-wrap: balance; }
+.text-balance {
+  text-wrap: balance;
+}
 
-a, button, input, select, textarea {
-  transition: color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+.ease-apple {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  transition:
+    color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 ::selection {
@@ -120,7 +148,9 @@ a, button, input, select, textarea {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;

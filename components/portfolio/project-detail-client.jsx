@@ -68,7 +68,7 @@ export default function ProjectDetailClient({ project, relatedProjects = [] }) {
     galleryImages.length > 1 || (!videoEmbeds.length && galleryImages.length >= 1)
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-[100svh] bg-[#07080C] text-[#F5F5F7]">
       <SiteHeader />
 
       <main className="mx-auto max-w-[1160px] px-5 pb-24 pt-24 md:px-10 md:pt-28">
@@ -243,18 +243,20 @@ export default function ProjectDetailClient({ project, relatedProjects = [] }) {
           </section>
         )}
 
-        {/* More Projects */}
+        {/* More Projects — Asymmetric 6:3:3 Apple Editorial Row */}
         {relatedProjects.length > 0 && (
           <section className="mt-20 border-t border-white/[0.08] pt-12">
             <h2 className="mb-7 text-[12px] font-bold uppercase tracking-[0.2em] text-[#EC9731]">
               {t.moreProjects}
             </h2>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {relatedProjects.map((item) => (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12">
+              {relatedProjects.map((item, idx) => (
                 <Link
                   key={item.id}
                   href={`/proyectos/${item.id}`}
-                  className="group relative block aspect-[16/10] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B1022]"
+                  className={`group relative block aspect-[16/10] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B1022] ${
+                    idx === 0 ? 'sm:col-span-2 lg:col-span-6' : 'lg:col-span-3'
+                  }`}
                 >
                   <Image
                     src={item.cover}

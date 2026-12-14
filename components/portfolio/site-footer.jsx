@@ -11,7 +11,7 @@ export default function SiteFooter() {
   const privacyLabel = locale === 'en' ? 'Privacy' : locale === 'ca' ? 'Privacitat' : 'Privacidad'
 
   return (
-    <footer className="border-t border-white/[0.08] bg-[#000000] px-6 py-10 md:px-10">
+    <footer className="border-t border-white/[0.08] bg-[#07080C] px-6 py-10 md:px-10">
       <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-4 text-[12px] text-[#86868B] sm:flex-row sm:items-center">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           {SOCIAL_LINKS.map((social) => (

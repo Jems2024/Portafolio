@@ -108,9 +108,9 @@ export default function ConsentManager() {
           role="dialog"
           aria-modal="false"
           aria-label="Privacy preferences"
-          className="fixed bottom-4 left-1/2 z-[110] w-[calc(100%-24px)] max-w-2xl -translate-x-1/2 rounded-2xl border border-white/15 bg-[#0B1022]/95 px-5 py-3 text-white shadow-[0_24px_60px_rgba(0,0,0,0.75)] backdrop-blur-2xl"
+          className="liquid-glass fixed bottom-[74px] left-3 right-3 z-[110] rounded-2xl px-4 py-3 text-white sm:bottom-5 sm:left-auto sm:right-5 sm:w-[390px]"
         >
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2.5">
             <p className="text-[12px] leading-snug text-white/75">{copy.short}</p>
 
             <div className="flex shrink-0 flex-wrap items-center gap-2 text-[11px] font-semibold">
